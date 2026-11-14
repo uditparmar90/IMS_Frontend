@@ -1,0 +1,139 @@
+<div class="container-fluid mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="m-0 text-primary fw-bold">
+      <i class="bi bi-graph-up me-2"></i>Stock &amp; Sales
+    </h4>
+    <button class="btn btn-outline-primary btn-sm" (click)="loadDashboard()">
+      <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+    </button>
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  }
+  @if (receiveError) {
+    <div class="alert alert-warning" role="alert">{{ receiveError }}</div>
+  }
+
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-muted small">SKU count</div>
+          <div class="fs-3 fw-bold">{{ skuCount() }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-muted small">Units on hand</div>
+          <div class="fs-3 fw-bold">{{ unitsOnHand() }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-muted small">Low stock</div>
+          <div class="fs-3 fw-bold text-danger">{{ lowStockCount() }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-muted small">Today's sales</div>
+          <div class="fs-3 fw-bold text-success">{{ todaysSalesTotal() | currency:'USD' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header py-3">
+      <h5 class="m-0 fw-bold">
+        <i class="bi bi-exclamation-triangle me-2 text-warning"></i>Low stock
+      </h5>
+    </div>
+    <div class="card-body p-0">
+      <p-table
+        [value]="lowStock()"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        styleClass="p-datatable-striped p-datatable-sm">
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="name">Name <p-sortIcon field="name"></p-sortIcon></th>
+            <th pSortableColumn="sku">SKU <p-sortIcon field="sku"></p-sortIcon></th>
+            <th pSortableColumn="quantity">Qty <p-sortIcon field="quantity"></p-sortIcon></th>
+            <th pSortableColumn="reorder_level">Reorder <p-sortIcon field="reorder_level"></p-sortIcon></th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product>
+          <tr class="align-middle">
+            <td class="fw-bold">{{ product.name }}</td>
+            <td><span class="badge bg-secondary">{{ product.sku }}</span></td>
+            <td class="text-danger fw-bold">{{ product.quantity }}</td>
+            <td>{{ product.reorder_level }}</td>
+            <td class="text-center">
+              <button class="btn btn-outline-primary btn-sm me-2" (click)="editProduct(product)" title="Edit">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <button class="btn btn-outline-success btn-sm" (click)="receiveStock(product)" title="Receive stock">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="5" class="text-center py-4 text-muted">All products are above reorder level.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header py-3">
+      <h5 class="m-0 fw-bold">
+        <i class="bi bi-receipt me-2"></i>Recent sales
+      </h5>
+    </div>
+    <div class="card-body p-0">
+      <p-table
+        [value]="sales()"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        styleClass="p-datatable-striped p-datatable-sm">
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="tran_Date">Date <p-sortIcon field="tran_Date"></p-sortIcon></th>
+            <th pSortableColumn="name">Product <p-sortIcon field="name"></p-sortIcon></th>
+            <th pSortableColumn="quantity">Qty <p-sortIcon field="quantity"></p-sortIcon></th>
+            <th pSortableColumn="price">Price <p-sortIcon field="price"></p-sortIcon></th>
+            <th>Line total</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-sale>
+          <tr class="align-middle">
+            <td>{{ sale.tran_Date | date:'medium' }}</td>
+            <td>{{ sale.name }}</td>
+            <td>{{ sale.quantity }}</td>
+            <td>{{ sale.price | currency:'USD' }}</td>
+            <td class="fw-bold">{{ sale.price * sale.quantity | currency:'USD' }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="5" class="text-center py-4 text-muted">No sales yet. Complete a checkout on the POS dashboard.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

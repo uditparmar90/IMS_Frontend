@@ -7,7 +7,7 @@
   </div>
 
   @if (submitError) {
-    <div class="alert alert-danger w-100" role="alert">{{ submitError }}</div>
+  <div class="alert alert-danger w-100" role="alert">{{ submitError }}</div>
   }
 
   <form [formGroup]="productForm" class="row g-4" (ngSubmit)="submitProduct()">
@@ -23,31 +23,35 @@
         <div class="card-body row g-3">
           <div class="col-md-6">
             <label class="form-label">Product Image</label>
-            <input type="file" class="form-control custom-form-control" (change)="onImageSelected($event)" accept="image/*" id="PrdImg">
+            <input type="file" class="form-control custom-form-control" (change)="onImageSelected($event)"
+              accept="image/*" id="PrdImg">
             @if (imagePreview) {
-              <img [src]="imagePreview" alt="Product preview" class="product-preview mt-2">
+            <img [src]="imagePreview" alt="Product preview" class="product-preview mt-2">
             }
           </div>
 
           <div class="col-md-6">
             <label class="form-label">Product Name<span class="text-danger">*</span></label>
-            <input type="text" class="form-control custom-form-control" formControlName="name" [class.is-invalid]="isFieldInvalid('name')">
+            <input type="text" class="form-control custom-form-control" formControlName="name"
+              [class.is-invalid]="isFieldInvalid('name')">
             <div class="invalid-feedback">Product name is required.</div>
           </div>
 
           <div class="col-md-6">
             <label class="form-label">SKU<span class="text-danger">*</span></label>
-            <input type="text" class="form-control custom-form-control" formControlName="sku" id="sku" [class.is-invalid]="isFieldInvalid('sku')">
+            <input type="text" class="form-control custom-form-control" formControlName="sku" id="sku"
+              [class.is-invalid]="isFieldInvalid('sku')">
             <div class="invalid-feedback">SKU is required.</div>
           </div>
 
           <div class="col-md-6">
             <label class="form-label">Category<span class="text-danger">*</span></label>
-            <select class="form-select custom-form-control" formControlName="Category_id" id="Category_id" [class.is-invalid]="isFieldInvalid('Category_id')">
-              <option [ngValue]="0">Select Category</option>
-              @for (item of categories; track item.id) {
-                <option [ngValue]="item.id">{{ item.name }}</option>
-              }
+            <select class="form-select custom-form-control" formControlName="Category_id" id="Category_id"
+              [class.is-invalid]="isFieldInvalid('Category_id')">
+              <option [value]="0">Select Category</option>
+              <option *ngFor="let item of categories" [value]="item.id">
+                {{ item.name }}
+              </option>
             </select>
             <div class="invalid-feedback">Please select a category.</div>
           </div>
@@ -71,24 +75,28 @@
         <div class="card-body">
           <div class="mb-3">
             <label class="form-label">Price<span class="text-danger">*</span></label>
-            <input type="number" class="form-control custom-form-control" formControlName="price" [class.is-invalid]="isFieldInvalid('price')">
+            <input type="number" class="form-control custom-form-control" formControlName="price"
+              [class.is-invalid]="isFieldInvalid('price')">
             <div class="invalid-feedback">Price must be at least 1.</div>
           </div>
 
           <div class="mb-3">
             <label class="form-label">Original Price<span class="text-danger">*</span></label>
-            <input type="number" class="form-control custom-form-control" formControlName="Original_Cost" [class.is-invalid]="isFieldInvalid('Original_Cost')">
+            <input type="number" class="form-control custom-form-control" formControlName="Original_Cost"
+              [class.is-invalid]="isFieldInvalid('Original_Cost')">
             <div class="invalid-feedback">Original price must be at least 1.</div>
           </div>
 
           <div class="mb-3">
             <label class="form-label">Quantity<span class="text-danger">*</span></label>
-            <input type="number" class="form-control custom-form-control" formControlName="quantity" [class.is-invalid]="isFieldInvalid('quantity')">
+            <input type="number" class="form-control custom-form-control" formControlName="quantity"
+              [class.is-invalid]="isFieldInvalid('quantity')">
           </div>
 
           <div class="mb-3">
             <label class="form-label">Reorder Level<span class="text-danger">*</span></label>
-            <input type="number" class="form-control custom-form-control" formControlName="Reorder_level" [class.is-invalid]="isFieldInvalid('Reorder_level')">
+            <input type="number" class="form-control custom-form-control" formControlName="Reorder_level"
+              [class.is-invalid]="isFieldInvalid('Reorder_level')">
           </div>
         </div>
       </div>
@@ -105,4 +113,10 @@
     </div>
 
   </form>
+
+
+  <div class="loading-overlay" [hidden]="!isLoading">
+    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    <span class="loading-text">Starting up...</span>
+  </div>
 </div>

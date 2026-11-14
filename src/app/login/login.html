@@ -19,6 +19,12 @@
        -->
     </div>
     <p class="text-muted">Sign in to continue</p>
+
+    <div *ngIf="sessionMessage" class="alert alert-warning" role="alert">
+      <i class="bi bi-clock-history me-1"></i>
+      {{ sessionMessage }}
+    </div>
+
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
 
       <div class="mb-3">

@@ -130,10 +130,19 @@ export class ProductMapBtn implements OnInit {
 
     checkout() {
         let check = this.userCartItems();
-        console.log('Checkout clicked' + check);
-        this.httpClient.post<any>('/api/Transactions/Insert', check).subscribe((response) => {
-            console.log('Transaction successful:', response);
-            this.cancelAll();
+        if (check.length === 0) {
+            alert('Cart is empty.');
+            return;
+        }
+        this.httpClient.post<any>('/api/Transactions/Insert', check).subscribe({
+            next: () => {
+                this.cancelAll();
+                this.ngOnInit();
+            },
+            error: (err) => {
+                const message = err.error?.message ?? 'Checkout failed.';
+                alert(message);
+            },
         });
     }
     getProductQuantity(productId: number): number {

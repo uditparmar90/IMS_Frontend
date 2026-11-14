@@ -22,7 +22,7 @@ export class AddProductComponent implements OnInit {
   private fb = inject(FormBuilder);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-
+  public isLoading: boolean = false;
   productForm!: FormGroup;
   isEditMode = false;
   productId: number | null = null;
@@ -32,6 +32,7 @@ export class AddProductComponent implements OnInit {
   isSubmitting = false;
 
   ngOnInit() {
+    this.isLoading = true;
     this.productForm = this.fb.group({
       image: [null],
       name: ['', Validators.required],
@@ -44,14 +45,22 @@ export class AddProductComponent implements OnInit {
       Reorder_level: [0, Validators.required],
     });
 
-    this.http.get<{ id: number; name: string }[]>('/api/Category/GetAllCategories').subscribe({
-      next: (data) => {
-        this.categories = data ?? [];
-      },
-      error: (err) => {
-        console.error('Error fetching categories:', err);
-      },
-    });
+    const start = performance.now();
+
+this.http.get<{ id: number; name: string }[]>(
+  '/api/Category/GetAllCategories'
+).subscribe({
+  next: (data) => {
+    console.log('API time:', performance.now() - start, 'ms');
+
+    this.categories = data;
+
+    console.log('Categories assigned:', this.categories);
+  },
+  error: (err) => {
+    console.error(err);
+  }
+});
 
     const idParam = this.route.snapshot.paramMap.get('id');
     const routeId = idParam ? Number(idParam) : 0;
@@ -68,6 +77,7 @@ export class AddProductComponent implements OnInit {
         },
       });
     }
+    this.isLoading = false;
   }
 
   private patchProduct(product: any) {
