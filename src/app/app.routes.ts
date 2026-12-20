@@ -8,7 +8,7 @@ import { AddSubCategory} from './add-sub-category/add-sub-category';
 import { ProductMapBtn } from './product-map-btn/product-map-btn'; 
 import { CategoryList } from './category-list/category-list'; 
 import { NotFound } from './not-found/not-found';
-import { StockDashboard } from './stock-dashboard/stock-dashboard';
+// import { StockDashboard } from './stock-dashboard/stock-dashboard';
 import { authGuard } from './auth.guard';
 
 export const routes: Routes = [
@@ -21,8 +21,8 @@ export const routes: Routes = [
     {path:'category-list',component:CategoryList, canActivate: [authGuard]},
     {path:'sub-categories/:id',component:AddSubCategory, canActivate: [authGuard]},
     {path:'ProductMapBtn',component:ProductMapBtn, canActivate: [authGuard]},
-    {path:'stock',component:StockDashboard, canActivate: [authGuard]},
-    {path:'reports',component:StockDashboard, canActivate: [authGuard]},
+    {path:'stock',loadComponent:()=>import('./stock-dashboard/stock-dashboard').then(m => m.StockDashboard), canActivate: [authGuard]},
+    {path:'reports',loadComponent:()=>import('./stock-dashboard/stock-dashboard').then(m => m.StockDashboard), canActivate: [authGuard]},
     {path:'**', component: NotFound}
 
 ];  
